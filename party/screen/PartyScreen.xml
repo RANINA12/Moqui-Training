@@ -3,7 +3,6 @@
         xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd"
         require-authentication="anonymous-all">
 
-
     <transition name="createParty">
         <service-call name="create#Nikunj.party.Party"/>
         <default-response url="."/>
@@ -11,46 +10,35 @@
 
     <transition name="createPerson">
         <service-call name="party.PartyServices.create#PersonGroovy"/>
+
+       <default-response url="."/>
+    </transition>
+
+    <transition name="testingJs">
+        <service-call name="party.PartyServices.running#Js"/>
         <default-response url="."/>
     </transition>
 
     <actions>
-        <script location="component://party//service/party/TestingJs.js"/>
+<!--        <set field="partyId" value="101"/>-->
+<!--        <entity-find-one entity-name="Nikunj.party.Party" value-field="partyId"/>-->
         <entity-find entity-name="Nikunj.party.Party" list="partyList">
             <search-form-inputs/>
         </entity-find>
+        <script>
+            ec.logger.info("DATA TYPE: " + partyList.getClass().getName())
+            ec.logger.info("FULL LIST: " + partyList)
+            ec.logger.info("FULL LIST: " + partyId)
+        </script>
     </actions>
+
     <widgets>
 
-        <render-mode>
-            <text type="html"><![CDATA[
-            <style>
-                .title-header{
-                    color: red;
-                    font-weight: bold;
-                    padding: 10px;
-                    display: block;
-                    text-align: center;
-                    font-size :25px;
-                }
-
-                .main-text{
-                  text-align: center;
-                  font-style: italic;
-                  background-color: #1e293b;
-                  color: #f8fafc;
-                  padding: 15px;
-                  font-size :35px
-                }
-            </style>]]>
-
-            </text>
-        </render-mode>
-
+         <label text="Hello "/>
         <label text="!!! Welcome to the Hotwax System !!!" type="div" style="main-text"/>
 
         <container-dialog id="createPartyDialog" button-text="Create Party">
-            <form-single name="CreateParty" transition="createParty" focus-field="">
+            <form-single name="CreateParty" transition="createParty">
                  <auto-fields-entity entity-name="Nikunj.party.Party" field-type="edit"/>
                 <field name="handleCreateNewParty">
                     <default-field title="Create">
@@ -59,22 +47,36 @@
                 </field>
             </form-single>
         </container-dialog>
-
-
         <container-dialog id="createPersonDialog" button-text="AddPerson">
             <form-single name="AddPerson" transition="createPerson">
                 <auto-fields-entity entity-name="Nikunj.party.Person" field-type="edit"/>
                 <field name="handleAddNewPerson">
-                    <default-field title="Add">
+                    <default-field title="Add" tooltip="Adds a element in database">
                         <submit/>
                     </default-field>
                 </field>
             </form-single>
         </container-dialog>
 
-        <label type="div"  text="Showing All Party data" style="title-header"/>
+        <container-dialog id="testing" button-text="js">
+            <form-single name="HandelTest" transition="testingJs">
+                <field name="handleTest">
+                    <default-field title="test">
+                        <submit/>
+                    </default-field>
+                </field>
+            </form-single>
+        </container-dialog>
+
+<!--        <label type="div"  text="Showing All Party data" style="title-header"/>-->
+        <render-mode>
+            <text type="any" location="component://party/screen/PartyScreen/index.html">
+            </text>
+        </render-mode>
         <form-list name="PartyDisplay" list="partyList" skip-form="false" header-dialog="true">
             <auto-fields-entity entity-name="Nikunj.party.Party" field-type="find-display"/>
         </form-list>
+        <subscreens-active/>
     </widgets>
+
 </screen>

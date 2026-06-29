@@ -19,7 +19,7 @@
         </seed-data>
     </entity>
 
-    <!--    This is table Structure for the Persson table of Parties DB-->
+    <!--    This is table Structure for the Persson table of Parties DB -->
 
     <entity entity-name="Person" package="Nikunj.party">
         <field name="partyId" type="id" is-pk="true"/>
@@ -32,7 +32,6 @@
         </relationship>
 
     </entity>
-
 
     <!--    Below is the PartyGroup table Structure of Parties DB-->
 

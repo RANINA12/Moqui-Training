@@ -4,4 +4,11 @@
         xsi:noNamespaceschemaLocation="http:/moqui.org/xsdmoqui-conf-3.xsd"
         name="party"
         version="3.0.0"
-/>
+>
+
+    <service location="service/PartyServices.xml"/>
+
+</component>
+
+
+<!--Here the name should match the name of the dir created under the component , it the rule more than a convention in moqui-->

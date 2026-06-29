@@ -31,16 +31,13 @@ def partyId = context.partyId
 def DeletePerson(){
 def partyId = context.partyId
     def person = ec.entity.find("Nikunj.party.Person").condition("partyId",partyId).one()
-
     if(!person){
         ec.message.addError("The entered partyId does not exist in the Person-table")
         return
     }
-
     person.delete()
     return context.message = "Person delete successfully"
 }
-
 def DeletePartyGroup() {
     def partyId = context.partyId
     def partyGroup = ec.entity.find("Nikunj.party.PartyGroup").condition("partyId", partyId).one()
@@ -52,4 +49,3 @@ def DeletePartyGroup() {
     partyGroup.delete()
     return context.message = "Party deleted successfully"
 }
-

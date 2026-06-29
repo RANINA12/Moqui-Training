@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/service-definition-3.xsd">
-
     <service verb="create" noun="Person" type="inline">
         <in-parameters>
             <parameter name="partyId" required="true">
-
             </parameter>
             <parameter name="firstName" required="true">
                 <text-letters/>
@@ -17,13 +15,10 @@
             </parameter>
             <parameter name="dateOfBirth"/>
         </in-parameters>
-
         <out-parameters>
             <parameter name="message"/>
         </out-parameters>
-
         <actions>
-
             <entity-find-one entity-name="Nikunj.party.Party"  value-field="party" >
             <field-map field-name="partyId" from="partyId"/>
             </entity-find-one>
@@ -52,7 +47,6 @@
                 <parameter name="lastName" required="true"/>
                 <parameter name="dateOfBirth"/>
             </in-parameters>
-
             <out-parameters>
                 <parameter name="message"/>
             </out-parameters>
@@ -78,7 +72,6 @@
             <parameter name="message"/>
         </out-parameters>
     </service>
-
     <service verb="delete" noun="PartyGroupGroovy" type="script" location="component://party/service/party/DeleteAction.groovy" method="DeletePartyGroup">
         <in-parameters>
             <parameter name="partyId" required="true"/>
@@ -88,6 +81,9 @@
         </out-parameters>
     </service>
 
+    <service verb="running" noun="Js" type="script" location="component://party/service/party/TestingJs.js">
+<!--        doing nothing -->
+    </service>
 </services>
 
 <!--        //Here Important thing to remember  evaluateStringExpand(String input , String debug-location) is used when we use ${}-->

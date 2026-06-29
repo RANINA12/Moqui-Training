@@ -1,12 +1,7 @@
-function fullName() {
-    var name = "Nikunj";
-    var lastName = "Bisani";
 
-    var result = name + " " + lastName;
+var name = "Nikunj";
+var last = "Bisani";
 
-    ec.logger.info("Full name is: " + result);
+var result = name + " " + last;
 
-    console.log("Hello TestingJS is loaded");
-
-    return result;
-}
+ec.logger.info("Full name printing: "+ result);
